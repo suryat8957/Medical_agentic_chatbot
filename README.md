@@ -78,7 +78,7 @@ Medical_agentic_chatbot/
 │   └── main.py               # FastAPI server, endpoints (/api/chat, /api/health, etc.)
 │
 ├── data/
-│   └── Medical_book.pdf      # Reference medical literature (Gale Encyclopedia)
+│   └── Medical_book.pdf      # Local reference PDF (git-ignored; bring your own licensed/open-access PDF)
 │
 ├── docs/
 │   ├── DEVELOPER_GUIDE.md    # Developer-focused runbook aligned with current scripts
@@ -94,7 +94,7 @@ Medical_agentic_chatbot/
 ├── .env                      # API keys & configuration (configure this)
 ├── .gitignore                # Git ignore patterns
 ├── inject.py                 # PDF ingestion script (splits, embeds & upserts to Pinecone)
-├── medical_memory.db         # Persistent SQLite session store (auto-generated)
+├── medical_memory.db         # Persistent SQLite session store (auto-generated, git-ignored)
 ├── requirements.txt          # Python dependencies
 └── README.md                 # Project documentation
 ```
