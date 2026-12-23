@@ -49,11 +49,11 @@ def get_embedding_model():
         )
 
 
-def get_embedding_dimension():
+def get_embedding_dimension() -> int:
     if settings.pinecone_dimension:
         return settings.pinecone_dimension
-    if settings.embedding_provider.lower() == "gemini":
-        return 768
+    if settings.embedding_provider.lower().strip() == "gemini":
+        return 3072
     return 384
 
 
@@ -67,18 +67,42 @@ def ensure_index():
             metric='cosine',
             spec=ServerlessSpec(cloud='aws', region='us-east-1'),
         )
+    else:
+        desc = pc.describe_index(settings.pinecone_index)
+        existing_dim = getattr(desc, 'dimension', None)
+        if existing_dim is not None and existing_dim != dimension:
+            raise ValueError(
+                f"Pinecone index '{settings.pinecone_index}' has dimension {existing_dim}, "
+                f"but configured PINECONE_DIMENSION is {dimension}. "
+                "Update PINECONE_DIMENSION or recreate the index."
+            )
     return pc.Index(settings.pinecone_index)
+
+
+def _is_gemini_embeddings(model) -> bool:
+    return type(model).__name__ == "GoogleGenerativeAIEmbeddings"
 
 
 def embed(texts: list[str]) -> list[list[float]]:
     model = get_embedding_model()
+    if _is_gemini_embeddings(model):
+        return model.embed_documents(
+            texts,
+            output_dimensionality=get_embedding_dimension(),
+        )
     return model.embed_documents(texts)
 
 
 def search_kb(query: str, top_k: int = 5):
     index = ensure_index()
     model = get_embedding_model()
-    vector = model.embed_query(query)
+    if _is_gemini_embeddings(model):
+        vector = model.embed_query(
+            query,
+            output_dimensionality=get_embedding_dimension(),
+        )
+    else:
+        vector = model.embed_query(query)
     result = index.query(vector=vector, top_k=top_k, include_metadata=True)
     return [
         {

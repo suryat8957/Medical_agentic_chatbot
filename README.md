@@ -178,18 +178,18 @@ Create or update your `.env` file in the root directory:
 GEMINI_API_KEY=AIzaSyYourGeminiApiKeyHere
 GEMINI_CHAT_MODEL=gemini-3.5-flash-lite
 GEMINI_VISION_MODEL=gemini-3.5-flash-lite
-GEMINI_EMBED_MODEL=models/text-embedding-004
+GEMINI_EMBED_MODEL=models/gemini-embedding-001
 
 # Embedding Configuration
 # "huggingface" = 100% free local embeddings (sentence-transformers/all-MiniLM-L6-v2)
-# "gemini"      = Google Gemini API embeddings (models/text-embedding-004)
+# "gemini"      = Google Gemini API embeddings (models/gemini-embedding-001)
 EMBEDDING_PROVIDER=huggingface
 HUGGINGFACE_MODEL_NAME=sentence-transformers/all-MiniLM-L6-v2
 
 # Pinecone Vector Database
 PINECONE_API_KEY=yourPineconeApiKeyHere
 PINECONE_INDEX=medical-agent-demo
-# 384 for sentence-transformers/all-MiniLM-L6-v2 | 768 for models/text-embedding-004
+# 384 for sentence-transformers/all-MiniLM-L6-v2 | 3072 (default), 1536, or 768 for models/gemini-embedding-001
 PINECONE_DIMENSION=384
 
 # Tavily (Optional real-time clinical web search)

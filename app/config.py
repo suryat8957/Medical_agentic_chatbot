@@ -19,7 +19,7 @@ class Settings(BaseSettings):
     gemini_api_key: str = ""
     gemini_chat_model: str = "gemini-3.5-flash-lite"
     gemini_vision_model: str = "gemini-3.5-flash-lite"
-    gemini_embed_model: str = "models/text-embedding-004"
+    gemini_embed_model: str = "models/gemini-embedding-001"
 
     # Embedding Configuration: "huggingface" (free local) or "gemini" (free API)
     embedding_provider: str = "huggingface"
@@ -28,7 +28,7 @@ class Settings(BaseSettings):
     # Pinecone
     pinecone_api_key: str = ""
     pinecone_index: str = "medical-agent-demo"
-    pinecone_dimension: int = 384  # 384 for all-MiniLM-L6-v2, 768 for text-embedding-004
+    pinecone_dimension: int = 384  # 384 for all-MiniLM-L6-v2; 3072 (default), 1536, or 768 for gemini-embedding-001
 
     # Tavily Web Search
     tavily_api_key: str = ""
